@@ -16,9 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from .views import hello_api
+from .views import apply_job, basic_login, register_user , job_list    
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("hello/",hello_api),
+  
+    path("api/register/", register_user),
+    path("api/login/", basic_login),
+    path("api/jobs/", job_list),
+    path("api/apply/", apply_job)
 ]
